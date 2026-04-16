@@ -34,7 +34,7 @@ const Login = () => {
     }
 
     if (res.success) {
-      navigate(`/${role}`);
+      navigate(`/${res.role}`);
     } else {
       setError(res.msg);
     }
@@ -142,6 +142,8 @@ const Login = () => {
             </button>
           </div>
         </div>
+
+
 
         <p className="mt-6 text-center text-sm text-slate-400">
           {isLogin ? "Need a demo account? " : "Already have an account? "}

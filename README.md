@@ -1,56 +1,67 @@
-# Smart Traffic Management System
+# Smart Traffic Management System — TDPCL Core
 
-A full-stack AI-based smart traffic management system configured for rapid emergency response. This system provides real-time route optimization, traffic signal control simulation, and targeted views for different emergency stakeholders.
+An advanced, AI-powered **Traffic Dynamic Priority Control Layer (TDPCL)** simulator designed to provide seamless emergency vehicle routing and real-time traffic signal priority control. This platform unites all critical emergency stakeholders into a beautifully designed, deeply connected unified interface.
 
-## Features
+## 🌟 Key Features
 
-- **Role-Based Dashboards**: Dedicated interfaces for Ambulance, Police, Hospital, and Admin users.
-- **Real-Time GPS Tracking**: Live location and status updates powered by WebSockets (`Socket.io`).
-- **AI Traffic Control**: A rule-based AI engine simulating smart path optimization and traffic signal overrides to prioritize emergency vehicles.
+*   **TDPCL Unified Dashboard:** An immersive, high-fidelity dark-mode interface featuring dynamic metrics, network broadcasting, and live traffic canvases.
+*   **Vector DB Path Computation Simulation:** Emulates a `Qdrant` vector database that quickly computes optimal routes, storing traffic embeddings and incident history.
+*   **Cross-Module Real-Time Alerting:** 
+    *   Ambulance Paramedics can dispatch vehicles, sending explicit and targeted Urgent Alerts to hospitals and law enforcement.
+    *   Hospitals can dynamically adjust bed availability, instantly updating the global routing engine, and can broadcast diversion alerts.
+    *   The Admin panel offers a global activity feed capturing all cross-role interactions transparently.
+*   **Role-Specific Terminals:** Each authenticated stakeholder logs into their tailored environment:
+    1.  **System Administrator (`admin`)**: Access top-down analytics, global congestion matrix, live traffic visuals, and a universal activity feed.
+    2.  **Emergency Medical Responder (`ambulance`)**: Select verified destination hospitals, initiate "Priority Corridor" dispatches, and receive live facility alerts.
+    3.  **Facility Administrator (`hospital`)**: Update live bed availability directly impacting dynamic routing, and transmit custom network broadcast alerts.
+    4.  **Traffic Control Officer (`police`)**: Monitor congested heatmaps, view incoming ambulance priority routes, and manually force "Clear Path" overrides for key junctions.
 
-## Prerequisites
+## ⚙️ Prerequisites
 
 - Node.js (v18+ recommended)
 - npm
 
-## Setup & Installation
+## 🚀 Setup & Installation
 
-You need to install dependencies for both the frontend and backend projects. 
+You will need to install the dependencies for both the frontend client and the backend server.
 
-1. Install backend dependencies:
+1. **Install Backend Dependencies:**
    ```bash
    cd backend
    npm install
    ```
 
-2. Install frontend dependencies:
+2. **Install Frontend Dependencies:**
    ```bash
    cd frontend
    npm install
    ```
 
-## Running the Project
+## 💻 Running the Application
 
-To easily start the entire environment, a PowerShell script is provided in the root directory. Execute the script to launch both servers simultaneously:
+To effortlessly start both the frontend and backend servers together, use the included PowerShell script located in the root directory:
 
 ```powershell
 .\run.ps1
 ```
 
-Alternatively, you can run them manually in separate terminal windows:
-- **Backend:** `cd backend` and `npm start` (or `node server.js`)
-- **Frontend:** `cd frontend` and `npm run dev`
+If you prefer to start them manually in separate terminals:
+- **Backend**: `cd backend` -> `npm start`
+- **Frontend**: `cd frontend` -> `npm run dev`
 
-**Once started:**
-- **Frontend App** will be available at: `http://localhost:5173`
-- **Backend API** runs on: `http://localhost:5000`
+**Accessing the Application:**
+- **Frontend Dashboard:** Available at `http://localhost:5173`
+- **Backend API:** Available at `http://localhost:5000`
 
-## Environment Variables
+### Quick Demo Access
+When visiting the login screen, you can use the **Quick Demo Login** buttons at the bottom to automatically populate the correct credentials for the Administrator, Paramedic, Hospital Administrator, or Traffic Police roles.
 
-Local configuration belongs in `.env` files. Ensure you have the corresponding `.env` setup in the `backend/` and `frontend/` folders. These files are ignored by default in Git (`.gitignore`).
+## 🏗️ Architecture Stack
 
-## Architecture
+- **Frontend:** React (Vite), TailwindCSS, Lucide Icons, Custom TDPCL UI Components
+- **Backend:** Node.js / Express.js
+- **State Management & Comms:** Context API, simulated WebSockets for real-time latency visualization, mocked Qdrant Vector DB for path simulation logic.
 
-- **Frontend**: React (built with Vite)
-- **Backend**: Node.js / Express.js
-- **WebSockets**: Socket.io for real-time bidirectional event-based communication
+## 🔐 Environment Variables
+
+Local configuration is managed via `.env` files matching `.env.example` (if provided). Please strictly maintain separate files inside both `backend/` and `frontend/` folders. (These are safely ignored within `.gitignore`).

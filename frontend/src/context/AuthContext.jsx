@@ -4,22 +4,16 @@ import axios from 'axios';
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [token, setToken] = useState(localStorage.getItem('token') || null);
-
-  useEffect(() => {
-    if (token) {
-      // In a real app, we'd verify the token with the backend 
-      // e.g. GET /api/auth/me to fetch user details using the token
-      // For this demo, let's assume if token exists, we just decode it or read from local storage cache.
-      const cachedUser = localStorage.getItem('user');
-      if (cachedUser) {
-        setUser(JSON.parse(cachedUser));
-      }
+  const [user, setUser] = useState(() => {
+    try {
+      const cached = localStorage.getItem('user');
+      return cached && cached !== 'undefined' ? JSON.parse(cached) : null;
+    } catch {
+      return null;
     }
-    setLoading(false);
-  }, [token]);
+  });
+  const [token, setToken] = useState(() => localStorage.getItem('token') || null);
+  const [loading, setLoading] = useState(false);
 
   const login = async (email, password) => {
     try {
@@ -28,7 +22,7 @@ export const AuthProvider = ({ children }) => {
       setUser(res.data.user);
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('user', JSON.stringify(res.data.user));
-      return { success: true };
+      return { success: true, role: res.data.user.role };
     } catch (err) {
       console.error(err);
       return { success: false, msg: err.response?.data?.msg || 'Login failed' };
@@ -42,7 +36,7 @@ export const AuthProvider = ({ children }) => {
       setUser(res.data.user);
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('user', JSON.stringify(res.data.user));
-      return { success: true };
+      return { success: true, role: res.data.user.role };
     } catch (err) {
       console.error(err);
       return { success: false, msg: err.response?.data?.msg || 'Registration failed' };

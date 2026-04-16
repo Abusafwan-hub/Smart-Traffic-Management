@@ -44,6 +44,21 @@ exports.register = async (req, res) => {
     user.password = await bcrypt.hash(password, salt);
     await user.save();
 
+    try {
+      const fs = require('fs');
+      const path = require('path');
+      const usersFile = path.join(__dirname, '../../data/users.json');
+      let savedUsers = [];
+      if (fs.existsSync(usersFile)) {
+        savedUsers = JSON.parse(fs.readFileSync(usersFile, 'utf8'));
+      }
+      savedUsers.push(user.toObject());
+      fs.mkdirSync(path.dirname(usersFile), { recursive: true });
+      fs.writeFileSync(usersFile, JSON.stringify(savedUsers, null, 2));
+    } catch (saveErr) {
+      console.error('Failed to persist user to file:', saveErr.message);
+    }
+
     const payload = { user: { id: user.id, role: user.role } };
     jwt.sign(payload, process.env.JWT_SECRET || 'secret', { expiresIn: 360000 }, (err, token) => {
       if (err) throw err;

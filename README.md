@@ -4,17 +4,14 @@ An advanced, AI-powered **Traffic Dynamic Priority Control Layer (TDPCL)** simul
 
 ## 🌟 Key Features
 
-*   **TDPCL Unified Dashboard:** An immersive, high-fidelity dark-mode interface featuring dynamic metrics, network broadcasting, and live traffic canvases.
-*   **Vector DB Path Computation Simulation:** Emulates a `Qdrant` vector database that quickly computes optimal routes, storing traffic embeddings and incident history.
-*   **Cross-Module Real-Time Alerting:** 
-    *   Ambulance Paramedics can dispatch vehicles, sending explicit and targeted Urgent Alerts to hospitals and law enforcement.
-    *   Hospitals can dynamically adjust bed availability, instantly updating the global routing engine, and can broadcast diversion alerts.
-    *   The Admin panel offers a global activity feed capturing all cross-role interactions transparently.
-*   **Role-Specific Terminals:** Each authenticated stakeholder logs into their tailored environment:
-    1.  **System Administrator (`admin`)**: Access top-down analytics, global congestion matrix, live traffic visuals, and a universal activity feed.
-    2.  **Emergency Medical Responder (`ambulance`)**: Select verified destination hospitals, initiate "Priority Corridor" dispatches, and receive live facility alerts.
-    3.  **Facility Administrator (`hospital`)**: Update live bed availability directly impacting dynamic routing, and transmit custom network broadcast alerts.
-    4.  **Traffic Control Officer (`police`)**: Monitor congested heatmaps, view incoming ambulance priority routes, and manually force "Clear Path" overrides for key junctions.
+*   **TDPCL Unified Dashboard:** An immersive, high-fidelity dark-mode interface featuring dynamic metrics, network broadcasting, and live traffic canvases entirely built in React.
+*   **Persistent System Data Records:** Advanced state tracking automatically serializes local events, dynamically created users, hospital modifications, and ambulance paths directly into `localStorage` and a local JSON backend, ensuring perfect cross-session tracking.
+*   **Active Cross-Module Real-Time Tracking:** 
+    *   **Ambulance Paramedics** can quickly dispatch vehicles, securing "Emergency Clear Paths".
+    *   **Police Terminals** are immediately alerted with large, pulsing "Active Emergency Detected" cards featuring live, independently-ticking ETAs for oncoming ambulances across their sectors.
+    *   **Hospitals** instantly receive "Incoming Emergency Response" indicators with dynamic incoming ETAs whenever a paramedic locks onto their facility.
+    *   The **Admin Panel** features an expertly-organized, categorized tab-system for Master System Logs allowing admins to effortlessly filter logs originating from Ambulance, Hospital, or Police nodes.
+*   **Role-Specific Security Routing:** A completely robust authentication bridge seamlessly decodes JWTs from the API and correctly tunnels authenticated admins, officers, and medics natively to their secured control terminals.
 
 ## ⚙️ Prerequisites
 
@@ -54,13 +51,13 @@ If you prefer to start them manually in separate terminals:
 - **Backend API:** Available at `http://localhost:5000`
 
 ### Quick Demo Access
-When visiting the login screen, you can use the **Quick Demo Login** buttons at the bottom to automatically populate the correct credentials for the Administrator, Paramedic, Hospital Administrator, or Traffic Police roles.
+When visiting the login screen, you can use the **Quick Demo Login** buttons at the bottom to automatically populate the correct credentials for the Administrator, Paramedic, Hospital Administrator, or Traffic Police roles. *(The backend MongoDB database will be automatically seeded at startup with these demo user accounts!)*
 
 ## 🏗️ Architecture Stack
 
-- **Frontend:** React (Vite), TailwindCSS, Lucide Icons, Custom TDPCL UI Components
-- **Backend:** Node.js / Express.js
-- **State Management & Comms:** Context API, simulated WebSockets for real-time latency visualization, mocked Qdrant Vector DB for path simulation logic.
+- **Frontend:** React (Vite), TailwindCSS, Lucide Icons, LocalStorage persistence integration, Custom TDPCL UI Components
+- **Backend:** Node.js, Express.js, MongoDB Memory Server (w/ JSON file-persistence backup), JWT Authentication
+- **State Management:** Secure React Context API, synced browser sessions to act as a synchronized dashboard simulator.
 
 ## 🔐 Environment Variables
 
